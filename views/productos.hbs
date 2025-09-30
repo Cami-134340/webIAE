@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{titulo}} - Sistema de Productos</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navegacion">
+        <ul>
+            <li><a href="/portada">Inicio</a></li>
+            <li><a href="/productos">Productos</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+            <li><a href="/contacto">Contacto</a></li>
+            <li><a href="/ayuda">Ayuda</a></li>
+            <li><a href="/login">Cerrar Sesión</a></li>
+        </ul>
+    </div>
+    
+    <div class="contenedor">
+        <h2>Lista de Productos</h2>
+
+        {{#if flash.msg}}
+        <div class="mensaje mensaje-{{flash.type}}">{{flash.msg}}</div>
+        {{/if}}
+
+        <a href="/productos/nuevo" class="boton boton-agregar">➕ Agregar Nuevo Producto</a>
+
+        {{#if productos.length}}
+        <div class="grid-productos">
+            {{#each productos}}
+            <div class="tarjeta-producto">
+                <div class="producto-imagen">
+                    <img src="{{this.imagen}}" alt="{{this.nombre}}" onerror="this.src='https://miro.medium.com/v2/1*GI-td9gs8D5OKZd19mAOqA.png'">
+                </div>
+                <div class="producto-info">
+                    <h3>{{this.nombre}}</h3>
+                    <p><strong>Precio:</strong> ${{this.precio}}</p>
+                    <p><strong>Categoría:</strong> {{this.categoria}}</p>
+                    <p><strong>Stock:</strong> {{this.stock}} unidades</p>
+                    <p><strong>ID:</strong> #{{this.id}}</p>
+                    
+                    <div class="acciones-producto">
+                        <a href="/productos/editar/{{this.id}}" class="boton">✏️ Editar</a>
+                        <form action="/productos/eliminar/{{this.id}}" method="POST" style="display: inline;">
+                            <button type="submit" class="boton peligro" onclick="return confirm('¿Estás seguro de eliminar {{this.nombre}}?')">🗑️ Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{else}}
+        <p>No hay productos registrados. ¡Agrega el primero!</p>
+        {{/if}}
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2025 IAE - Todos los derechos reservados</p>
+    </div>
+</body>
+</html>

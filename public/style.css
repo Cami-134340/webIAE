@@ -1,0 +1,538 @@
+/* Sirven para definir colores y estilos en un solo lugar y después reutilizarlos */
+:root {
+  --color-primario: #c8db34;
+  --color-secundario: #2980b9;
+  --color-acento: #e74c3c;
+  --color-texto: #333;
+  --color-fondo: #f9f9f9;
+  --color-tarjeta: #fff;
+  --sombra: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Estilos generales */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Encabezados */
+h1, h2, h3 {
+  margin-bottom: 15px;
+  color: var(--color-primario);
+}
+
+/* Enlaces */
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Formularios */
+form {
+  background: var(--color-tarjeta);
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: var(--sombra);
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button, .boton {
+  background: var(--color-primario);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-block;
+  margin-right: 10px;
+  text-decoration: none;
+}
+
+button:hover, .boton:hover {
+  background: var(--color-secundario);
+}
+
+.boton.peligro {
+  background: var(--color-acento);
+}
+
+.boton.peligro:hover {
+  background: #c0392b;
+}
+
+/* Tablas */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: var(--color-tarjeta);
+  box-shadow: var(--sombra);
+}
+
+.tabla th, .tabla td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla th {
+  background: var(--color-primario);
+  color: white;
+}
+
+.tabla tr:hover {
+  background: #f5f5f5;
+}
+
+/* Mensajes */
+.mensaje {
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.mensaje.exito {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.mensaje.peligro {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Login */
+.login-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+}
+
+.login-tarjeta {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-tarjeta h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Navegación */
+.navegacion {
+  background: var(--color-primario);
+  padding: 15px 0;
+  margin-bottom: 20px;
+}
+
+.navegacion ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.navegacion li {
+  margin: 0 15px;
+}
+
+.navegacion a {
+  color: white;
+  font-weight: bold;
+}
+
+/* Portada */
+.portada-hero {
+  text-align: center;
+  padding: 50px 0;
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color: white;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.portada-hero h1 {
+  color: white;
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  margin-top: 40px;
+  background: #333;
+  color: white;
+  border-radius: 5px;
+  position:absolute;
+  bottom: 0;
+}
+
+/* Utilidades */
+.texto-centro {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+  gap: 20px;
+}
+
+.flex > div {
+  flex: 1;
+}
+
+/* CONTENEDOR DE IMAGEN */
+.imagen-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+  width: 100%;
+  gap: 20px; 
+  flex-wrap: wrap; 
+}
+
+.imagen-portada {
+  max-width: 350px;
+  width: 100%;
+  height: 250px; 
+  object-fit: cover; 
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: block;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navegacion ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .navegacion li {
+    margin: 5px 0;
+  }
+  
+  .flex {
+    flex-direction: column;
+  }
+  
+  .contenedor {
+    width: 95%;
+    padding: 10px;
+  }
+  
+  .imagen-portada {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imagen-portada {
+    max-width: 220px;
+  }
+}
+
+/* ===== PRODUCTOS ===== */
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin: 30px 0;
+  justify-content: center;
+}
+
+.tarjeta-producto {
+  background: var(--color-tarjeta);
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.producto-imagen {
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+}
+
+.producto-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta-producto:hover .producto-imagen img {
+  transform: scale(1.08);
+}
+
+.producto-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.producto-info h3 {
+  color: var(--color-primario);
+  margin-bottom: 12px;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+.producto-info p {
+  margin: 6px 0;
+  color: #555;
+  line-height: 1.4;
+}
+
+.producto-info strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.acciones-producto {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.acciones-producto .boton {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.contenedor > p {
+  text-align: center;
+  font-size: 1.2em;
+  color: #666;
+  margin: 50px 0;
+  font-style: italic;
+}
+
+/* ===== PRODUCTOS RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .grid-productos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-productos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .producto-imagen {
+    height: 180px;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid-productos {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .acciones-producto {
+    flex-direction: column;
+  }
+  .producto-imagen {
+    height: 160px;
+  }
+}
+
+/* --------CONTENEDOR MEJORADO ------- */
+.contenedor {
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 25px 20px;
+}
+
+/* ===== TÍTULOS ===== */
+.contenedor > h2 {
+  text-align: center;
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  color: var(--color-secundario);
+  font-weight: 700;
+}
+
+/* Botón agregar centrado */
+.boton-agregar {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 30px auto;
+  padding: 12px 25px;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+/* ------ EQUIPO ---- */
+.equipo {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.miembro-equipo {
+  margin: 15px;
+  text-align: center;
+}
+
+.equipo .miembro-equipo .foto-equipo {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 10px auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.dueño {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.empleados {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+/* Estilos para el campo de contraseña */
+.password-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 45px; /* Espacio para el botón */
+    box-sizing: border-box;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+.toggle-password:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.toggle-password:active {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para los placeholders */
+input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Estilos generales para los inputs */
+input[type="text"],
+input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+.mensaje-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.mensaje {
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}

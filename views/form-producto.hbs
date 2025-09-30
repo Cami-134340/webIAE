@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{titulo}} - Sistema de Productos</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navegacion">
+        <ul>
+            <li><a href="/portada">Inicio</a></li>
+            <li><a href="/productos">Productos</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+            <li><a href="/contacto">Contacto</a></li>
+            <li><a href="/ayuda">Ayuda</a></li>
+            <li><a href="/login">Cerrar Sesión</a></li>
+        </ul>
+    </div>
+    
+    <div class="contenedor">
+        <h2>{{#if esEdicion}}Editar{{else}}Agregar{{/if}} Producto</h2>
+
+        <form method="POST" action="{{accion}}">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" value="{{producto.nombre}}" required>
+            <label for="precio">Precio:</label>
+            <input type="number" id="precio" name="precio" step="0.01" value="{{producto.precio}}" required>
+            
+            <label for="categoria">Categoría:</label>
+            <select id="categoria" name="categoria" required>
+                <option value="">Seleccione una categoría</option>
+                <option value="Computadoras" {{#eq producto.categoria "Computadoras"}}selected{{/eq}}>Computadoras</option>
+                <option value="Accesorios" {{#eq producto.categoria "Accesorios"}}selected{{/eq}}>Accesorios</option>
+                <option value="Componentes" {{#eq producto.categoria "Componentes"}}selected{{/eq}}>Componentes</option>
+                <option value="Software" {{#eq producto.categoria "Software"}}selected{{/eq}}>Software</option>
+            </select>
+            
+            <label for="stock">Stock:</label>
+            <input type="number" id="stock" name="stock" value="{{producto.stock}}" required>
+            
+            <label for="imagen">URL de la Imagen:</label>
+            <input type="url" id="imagen" name="imagen" value="{{producto.imagen}}" 
+                   placeholder="https://ejemplo.com/imagen.jpg">
+            
+            {{#if producto.imagen}}
+            <div style="margin: 15px 0;">
+                <p>Vista previa:</p>
+                <img src="{{producto.imagen}}" alt="Vista previa" style="max-width: 200px; max-height: 200px; border-radius: 5px;">
+            </div>
+            {{/if}}
+            
+            <button type="submit" class="boton">Guardar</button>
+            <a href="/productos" class="boton peligro">Cancelar</a>
+        </form>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2025 IAE - Todos los derechos reservados</p>
+    </div>
+</body>
+</html>

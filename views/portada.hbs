@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navegacion">
+        <ul>
+            <li><a href="/portada">Inicio</a></li>
+            <li><a href="/productos">Productos</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+            <li><a href="/contacto">Contacto</a></li>
+            <li><a href="/ayuda">Ayuda</a></li>
+            <li><a href="/login">Cerrar Sesión</a></li>
+        </ul>
+    </div>
+    
+    <div class="contenedor">
+        {{#if flash.msg}}
+        <div class="mensaje mensaje-{{flash.type}}">{{flash.msg}}</div>
+        {{/if}}
+        
+        <div class="portada-hero">
+            <h1>Bienvenido a nuestros productos informáticos</h1>
+            <p>LOS MEJORES PRECIOS</p>
+        </div>
+
+                <!-- Imagen centrada -->
+<div class="imagen-contenedor">
+    <img src="/imagen/iae.png" alt="Sistema de Productos" class="imagen-portada">
+    <img src="/imagen/iae2.png" alt="Sistema de Productos" class="imagen-portada">
+    <img src="/imagen/iae3.png" alt="Sistema de Productos" class="imagen-portada">
+
+</div>
+
+        
+        <div class="flex">
+            <div class="texto-centro">
+                <h3>Ver Productos</h3>
+                <p>Revisa la lista completa de productos en stock</p>
+                <a href="/productos" class="boton">Ir a Productos</a>
+            </div>
+            
+            
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2025 IAE - Todos los derechos reservados</p>
+    </div>
+</body>
+</html>
